@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>VÔ HẠN VỖ TAY</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="mainMenu">
+  <h1>VÔ HẠN VỖ TAY</h1>
+  <p class="subtitle">Đêm kinh hoàng tại Trường THPT — Sinh tồn &amp; Giải đố</p>
+  <div class="diff-btns">
+    <button class="diff-btn" data-d="easy" onclick="selectDifficulty('easy')">DỄ</button>
+    <button class="diff-btn active" data-d="normal" onclick="selectDifficulty('normal')">THƯỜNG</button>
+    <button class="diff-btn" data-d="hard" onclick="selectDifficulty('hard')">KHÓ</button>
+  </div>
+  <button class="main-btn" onclick="startGame(false)">▶ BẮT ĐẦU (XEM CỐT TRUYỆN)</button>
+  <button class="main-btn secondary" onclick="startDirectlyAtScene5()">⚡ Vào thẳng Cảnh 5 (Sinh tồn)</button>
+  <div class="hint-block">
+    <b>WASD:</b> Đi · <b>Shift:</b> Chạy · <b>Space:</b> Nhảy/Skip thoại · <b>C:</b> Cúi/Bò · <b>E:</b> Tương tác/Trốn · <b>Chuột Phải:</b> Dùi cui · <b>Chuột Trái:</b> Ném bóng · <b>F:</b> Đèn pin · <b>Q:</b> Sơ cứu
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div class="bar-wrap left-top">
+    <div class="bar-label">THỂ LỰC (SHIFT)</div>
+    <div class="bar-outer"><div id="staminaBar" class="bar-fill green"></div></div>
+    <div class="bar-label" style="margin-top:6px;">TIẾNG ĐỘNG</div>
+    <div class="bar-outer"><div id="noiseBar" class="bar-fill orange"></div></div>
+  </div>
+  <div id="compassWrap">
+    <div id="compassDir">HƯỚNG: BẮC (N)</div>
+    <div id="compassTarget">Mục tiêu: ---</div>
+  </div>
+  <div id="objective-box">
+    <div class="obj-title">📌 NHIỆM VỤ HIỆN TẠI</div>
+    <div id="objective">Đang tải nhiệm vụ...</div>
+  </div>
+  <div id="notebook">
+    <h3>📒 SỔ TAY &amp; MẬT MÃ</h3>
+    <div id="notesList"><div style="color:#64748b;">Chưa có ghi chép nào...</div></div>
+  </div>
+  <div id="ghostAlert" class="hidden">👻 BÓNG MA ĐANG BÁM NGƯƠI! LỘ VỊ TRÍ: <span id="ghostTimer">2.0</span>s</div>
+  <div id="status">
+    <span id="stCrouch" class="badge off">🤏 ĐANG BÒ (C)</span>
+    <span id="stHidden" class="badge off">🫥 TRỐN TRONG TỦ</span>
+    <span id="stTrap" class="badge off">⚠ DẪM BẪY GAI: <span id="trapTimer">0</span>s</span>
+    <span id="stExposed" class="badge off">🔴 BỊ LỘ VỊ TRÍ!</span>
+  </div>
+  <div id="batonWrap">
+    <div id="batonText">⚡ DÙI CUI: SẴN SÀNG [Chuột Phải]</div>
+    <div class="bar-outer small"><div id="batonBar" class="bar-fill cyan"></div></div>
+  </div>
+  <div id="inv">
+    <div id="slot0" class="slot" title="Axit"></div>
+    <div id="slot1" class="slot" title="Chìa khóa"></div>
+    <div id="slot2" class="slot" title="Cầu chì"></div>
+    <div id="slot3" class="slot" title="Kìm cắt xích"></div>
+    <div id="slot4" class="slot" title="Bóng rổ"></div>
+  </div>
+  <div id="prompt"></div>
+  <div id="message"></div>
+  <div id="vignette"></div>
+</div>
+
+<div id="cutscene" class="hidden">
+  <div class="dialog-box">
+    <div id="dialogName"></div>
+    <div id="dialogText"></div>
+    <div class="dialog-hint">[Space] hoặc [Click Chuột] để tiếp tục</div>
+  </div>
+</div>
+
+<div id="computerModal" class="hidden">
+  <div class="modal-content">
+    <h2>💻 MÁY TÍNH CHỦ THƯ VIỆN</h2>
+    <p id="computerHint">Nhập mật mã 4 chữ số tìm được trong trường:</p>
+    <input id="computerInput" type="text" maxlength="4" autocomplete="off" placeholder="____">
+    <div id="computerError"></div>
+    <div class="modal-btns">
+      <button onclick="submitComputerPassword()">XÁC NHẬN</button>
+      <button class="secondary" onclick="closeComputerModal()">ĐÓNG</button>
+    </div>
+  </div>
+</div>
+
+<div id="endScreen" class="hidden">
+  <h1 id="endTitle"></h1>
+  <p id="endText"></p>
+  <button onclick="retryGame()">↻ CHƠI LẠI</button>
+</div>
+<div id="flashOverlay"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
